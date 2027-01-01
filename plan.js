@@ -29,10 +29,10 @@ function suggest(near) {
   return [...pick([...inside.slice(0, 2), ...park, ...inside.slice(2)], 3), ...pick(near.water, 2)];
 }
 // Push map pins apart so that no number hides another. The first point (home) stays put.
-function spread(pts, gap = 35) {
+function spread(pts, gap = 46) {
   const q = pts.map(p => ({ ...p }));
   for (let r = 0; r < 200; r++) for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) {
-    let dx = q[j].x - q[i].x, dy = q[j].y - q[i].y, d = Math.hypot(dx, dy), need = i === 0 ? gap + 13 : gap;
+    let dx = q[j].x - q[i].x, dy = q[j].y - q[i].y, d = Math.hypot(dx, dy), need = i === 0 ? gap + 8 : gap;
     if (d >= need) continue;
     if (d < 0.01) { dx = 0; dy = 1; d = 1; }
     const s = (need - d) / (i === 0 ? 1 : 2);

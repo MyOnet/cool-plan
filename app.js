@@ -81,13 +81,15 @@ $("places").addEventListener("change", e => {
 });
 
 /* The sheet */
+// Only the cool places get a number. Fountains show a drop, so there is less to read on the map.
+const DROP = '<svg viewBox="0 0 20 24" width="15" height="18" aria-hidden="true"><path d="M10 1C10 1 2 11 2 16a8 7 0 0 0 16 0C18 11 10 1 10 1Z" fill="#fff"/></svg>';
 function mapHtml(list, t) {
   const W = 346, H = 356, v = fit([state.home, ...list], W, H); let s = "";
   for (let x = Math.floor(v.x / 256); x * 256 < v.x + W; x++) for (let y = Math.floor(v.y / 256); y * 256 < v.y + H; y++)
-    s += `<img alt="" src="https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/${v.z}/${x}/${y}.jpeg" style="left:${x * 256 - v.x}px;top:${y * 256 - v.y}px">`;
+    s += `<img alt="" src="https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/${v.z}/${x}/${y}.jpeg" style="left:${x * 256 - v.x}px;top:${y * 256 - v.y}px">`;
   const at = spread([state.home, ...list].map(p => { const q = project(p.a, p.o, v.z); return { x: q.x - v.x, y: q.y - v.y }; }));
   const pin = (q, cls, txt) => `<i class="pin ${cls}" style="left:${q.x}px;top:${q.y}px">${txt}</i>`;
-  return `<div class="map">${s}${list.map((p, i) => pin(at[i + 1], p.k === "water" ? "water" : "", i + 1)).join("")}${pin(at[0], "home", t.home)}</div>`;
+  return `<div class="map">${s}${list.map((p, i) => pin(at[i + 1], p.k === "water" ? "water" : "", p.k === "water" ? DROP : i + 1)).join("")}${pin(at[0], "home", t.home)}</div>`;
 }
 function draw() {
   const lang = document.querySelector("[name=lang]:checked").value, t = TEXT[lang], sheet = $("sheet"), caller = $("caller");
@@ -104,7 +106,7 @@ function draw() {
   const contact = (n, p, extra) => n || p ? `<div><span>${esc(n || t.fam)}${extra ? " " + extra : ""}</span><strong>${esc(p) || "&nbsp;"}</strong></div>` : "";
   sheet.innerHTML = `<header><h2>${esc(t.title($("name").value.trim()))}</h2><p>${t.when}</p></header>
   <div class="rules">${t.rules.map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(x => `<li>${x === "@drink" ? ($("heart").checked ? t.drinkDoc : t.drink) : x}</li>`).join("")}</ul></div>`).join("")}</div>
-  <div class="where">${mapHtml(list, t)}<div class="goto"><h3>${t.where}</h3>${list.some(p => p.k !== "water") ? "" : `<p style="margin:0">${t.none}</p><div class="lines" style="margin-bottom:16px"></div>`}<ol>${list.map((p, i) => `<li><i class="pin ${p.k === "water" ? "water" : ""}" >${i + 1}</i><div><b>${esc(p.n || t.water)}</b><span>${[p.s && esc(p.s), p.k === "water" ? (p.n ? t.water : "") : t.kinds[p.k], t.walk(p.min)].filter(Boolean).join(", ")}</span>${hours(p.h, lang) ? `<span>${t.open}: ${esc(hours(p.h, lang))}</span>` : ""}</div></li>`).join("")}</ol></div></div>
+  <div class="where"><div class="goto"><h3>${t.where}</h3>${list.some(p => p.k !== "water") ? "" : `<p style="margin:0">${t.none}</p><div class="lines" style="margin-bottom:16px"></div>`}<ol>${list.filter(p => p.k !== "water").map((p, i) => `<li><i class="pin">${i + 1}</i><div><b>${esc(p.n)}</b><span>${[t.kinds[p.k], t.walk(p.min)].join(", ")}</span>${p.s ? `<span>${esc(p.s)}</span>` : ""}${hours(p.h, lang) ? `<span>${t.open}: ${esc(hours(p.h, lang))}</span>` : ""}</div></li>`).join("")}${list.some(p => p.k === "water") ? `<li><i class="pin water">${DROP}</i><div><b>${t.water}</b><span>${list.filter(p => p.k === "water").map(p => t.walk(p.min)).join(", ")}</span></div></li>` : ""}</ol></div>${mapHtml(list, t)}</div>
   <div class="alarm"><h3>${t.alarm}</h3><p>${t.act}</p><p><b>${t.worse}</b></p></div>
   <div class="phones"><div><span>${t.emergency}</span><strong class="big">144</strong></div><div><span>${zh ? t.zh : t.doctor}</span><strong>${zh ? "0800 33 66 55" : esc(val("doc")) || "&nbsp;"}</strong></div>${contact($("c1").value.trim(), $("p1").value.trim(), $("time").value ? t.daily($("time").value) : "")}${contact($("c2").value.trim(), $("p2").value.trim(), "")}</div>
   <p class="src">${t.src}</p>`;
