@@ -64,7 +64,7 @@ function refresh() {
   if (!state.home) { state.near = null; state.picked = []; $("places").innerHTML = '<p class="empty">Enter the address first.</p>'; return draw(); }
   state.near = nearby(state.places, state.home, +$("walk").value);
   state.picked = suggest(state.near).map(key);
-  const row = p => `<label class="place"><input type="checkbox" value="${esc(key(p))}" ${state.picked.includes(key(p)) ? "checked" : ""}><span><b>${esc(p.n || t.water)}</b><small>${p.k === "water" ? "" : t.kinds[p.k] + ", "}${t.walk(p.min)}${p.w === "yes" ? ", wheelchair access" : p.w === "no" ? ", no wheelchair access" : ""}</small>${p.h ? `<small>Hours listed: ${esc(p.h)}</small>` : ""}</span></label>`;
+  const row = p => `<label class="place"><input type="checkbox" value="${esc(key(p))}" ${state.picked.includes(key(p)) ? "checked" : ""}><i class="mag" aria-hidden="true"></i><span><b>${esc(p.n || t.water)}</b><small>${p.k === "water" ? "" : t.kinds[p.k] + ", "}${t.walk(p.min)}${p.w === "yes" ? ", wheelchair access" : p.w === "no" ? ", no wheelchair access" : ""}</small>${p.h ? `<small>Hours listed: ${esc(p.h)}</small>` : ""}</span></label>`;
   const block = (title, list, none) => `<h3>${title}</h3>` + (list.length ? list.map(row).join("") : `<p class="hint">${none}</p>`);
   $("places").innerHTML = block("Cool places", state.near.cool, "Nothing found within this walk. Try a longer one, or agree on a neighbour’s cool room.") + block("Drinking fountains", state.near.water, "No fountain found within this walk.");
   draw();
@@ -93,7 +93,7 @@ function mapHtml(list, t) {
 }
 function draw() {
   const lang = document.querySelector("[name=lang]:checked").value, t = TEXT[lang], sheet = $("sheet"), caller = $("caller");
-  $("sunday").hidden = true; caller.hidden = !state.home || !$("two").checked; resize();
+  $("sunday").hidden = true; caller.hidden = !state.home || !$("two").checked; progress(); resize();
   sheet.lang = lang; $("print").disabled = !state.home;
   if (!state.home) { sheet.innerHTML = '<div class="blank" lang="en">The sheet appears here as soon as you enter an address.</div>'; return; }
   const list = [...state.near.cool, ...state.near.water].filter(p => state.picked.includes(key(p)));
@@ -112,6 +112,8 @@ function draw() {
   <div class="alarm"><h3>${t.alarm}</h3><p>${staffed ? t.actStaff : t.act}</p><p><b>${t.worse}</b></p></div>
   <div class="phones"><div><span>${t.emergency}</span><strong class="big">144</strong></div>${help}${contact($("c1").value.trim(), $("p1").value.trim(), $("time").value ? t.daily($("time").value) : "")}${contact($("c2").value.trim(), $("p2").value.trim(), "")}</div>
   <p class="src">${t.src}</p>`;
+  // Number the magnets in the form exactly like the pins on the map.
+  document.querySelectorAll("#places input").forEach(i => { const n = list.filter(p => p.k !== "water").findIndex(p => key(p) === i.value) + 1; i.nextElementSibling.innerHTML = !i.checked ? "" : n || DROP; });
   shrink(sheet);
   if (caller.hidden) return;
   const c = t.call, heart = $("heart").checked;
@@ -128,16 +130,42 @@ function draw() {
 }
 // Make the text slightly smaller until the page fits on A4.
 function shrink(page) { for (let f = 1; f >= 0.78; f -= 0.02) { page.style.setProperty("--f", f); if (page.scrollHeight <= page.clientHeight) break; } }
-function resize() { const w = document.querySelector(".preview").clientWidth, k = Math.min(1, w / 794); $("scale").style.transform = `scale(${k})`; $("scale").style.height = (1122 + ($("caller").hidden ? 0 : 1146)) * k + "px"; }
+// Four things make a plan: a name, an address, a cool place, a phone number. The page cools down with each one.
+function progress() {
+  const done = [$("name").value.trim(), state.home, state.picked.some(k => !k.startsWith("water")), $("p1").value.trim()].filter(Boolean).length;
+  document.documentElement.style.setProperty("--cool", done / 4);
+  document.querySelectorAll(".gauge i").forEach((d, i) => d.classList.toggle("on", i < done));
+  $("temp").textContent = ["34° and no plan", "A start", "Getting cooler", "Almost there", "Ready for 34°"][done];
+}
+function show(page) {
+  for (const id of ["sheet", "caller"]) $(id).classList.toggle("front", id === page);
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.page === page));
+}
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.page); });
+function resize() {
+  if ($("caller").hidden) show("sheet");
+  $("tabs").hidden = $("caller").hidden; $("tabs").style.display = $("caller").hidden ? "none" : "";
+  const box = $("scale"), k = Math.min(box.parentElement.clientWidth - parseFloat(getComputedStyle(box.parentElement).paddingLeft) - parseFloat(getComputedStyle(box.parentElement).paddingRight), 794) / 794;
+  const fit = matchMedia("(min-width:1021px)").matches ? Math.min(k, Math.max(0.5, (innerHeight - 325) / 1122)) : k;
+  box.style.width = "794px"; box.style.transform = `scale(${fit})`; box.style.height = 1122 * fit + "px"; box.style.marginLeft = (k - fit) * 794 / 2 + "px"; box.style.marginRight = "-794px";
+}
 addEventListener("resize", resize);
 $("walk").addEventListener("input", e => { $("walkOut").textContent = e.target.value + " minutes"; refresh(); });
 ["name", "c1", "p1", "c2", "p2", "time", "heart", "doc", "two", "staffed", "staff", "aircon"].forEach(i => $(i).addEventListener("input", draw));
 document.querySelectorAll("[name=lang]").forEach(r => r.addEventListener("change", draw));
 $("form").addEventListener("submit", e => e.preventDefault());
 $("print").addEventListener("click", async () => { await Promise.allSettled([...document.querySelectorAll(".map img")].map(i => i.decode())); print(); });
-$("example").addEventListener("click", () => {
-  // Made-up person and phone numbers; the address is a public library.
+function example() {
+  // Made-up person and phone numbers; the address is near a public library.
   $("name").value = "Grandma Rosa"; $("c1").value = "Lena"; $("p1").value = "079 000 00 00"; $("c2").value = "Mr Keller, 2nd floor"; $("p2").value = "044 000 00 00";
   choose({ a: 47.3895, o: 8.4862, canton: "zh", label: "Altstetten, Zurich, example location" });
-});
-resize(); draw();
+}
+$("example").addEventListener("click", () => { clear(); example(); });
+function clear() {
+  request++; clearTimeout(timer); $("form").reset(); $("walkOut").textContent = "10 minutes"; $("status").textContent = ""; $("forecast").hidden = true;
+  hits = []; active = -1; showHits(); state.home = null; show("sheet"); refresh();
+}
+$("own").addEventListener("click", () => { clear(); $("name").focus({ preventScroll: true }); document.querySelector(".step").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); });
+draw();
+// Visitors first see the heat, then a finished example.
+setTimeout(() => { if (!state.home && !$("name").value && !$("address").value) example(); }, 700);

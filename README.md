@@ -62,4 +62,4 @@ The first version of the code, the research and this README was written by Claud
 1. Swiss TPH estimate for May to August 2026, reported by swissinfo and lenews.ch, November 2026
 2. Systematic review of the effectiveness of heat-health protection interventions, PMC13697989
 3. Advice on the sheet: bag.admin.ch/hitze and stadt-zuerich.ch/hitze
-4. Places: © OpenStreetMap contributors, ODbL. Map and addresses: © swisstopo. Forecast: Open-Meteo.com. Font: Atkinson Hyperlegible, see `fonts/LICENSE`
+4. Places: © OpenStreetMap contributors, ODbL. Map and addresses: © swisstopo. Forecast: Open-Meteo.com. Fonts: Atkinson Hyperlegible and Gabarito, see `fonts/`

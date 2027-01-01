@@ -4,17 +4,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cool Plan: a heat plan on paper for someone you love</title>
 <meta name="description" content="Make a one-page heat plan for an older person in Switzerland. You use the website, they only need the paper.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sheet.css"><link rel="stylesheet" href="style.css" media="screen">
 </head>
 <body>
-<header class="top">
-  <h1>Make a heat plan for someone you love</h1>
-  <p>You fill this in. They get one sheet of paper for the fridge: where to cool down, what to do, who to call. You get a second sheet for your daily call. Works for any address in Switzerland.</p>
-  <button type="button" id="example" class="plain">Fill in an example</button>
-</header>
+<div class="sky" aria-hidden="true"><div class="sun"></div></div>
 <main>
+<header class="hero">
+  <h1>It’s 34 degrees. Does your grandma have a plan?</h1>
+  <p>Make her one in five minutes. She gets a sheet of paper for the fridge: where it’s cooler, what to do, who to call. You get five questions for your daily call. Works for any address in Switzerland.</p>
+  <div class="acts"><button type="button" id="own" class="go">Make your own plan</button><button type="button" id="example" class="plain">Show the example</button></div>
+</header>
 <form id="form" autocomplete="off">
-  <section>
+  <section class="step">
     <h2>Who is it for?</h2>
     <label for="name">Name on the sheet</label>
     <input id="name" maxlength="24" placeholder="Grandma Rosa">
@@ -26,20 +27,15 @@
     <label for="walk">How long can they walk comfortably, one way? <output id="walkOut">10 minutes</output></label>
     <input id="walk" type="range" min="5" max="25" step="5" value="10">
     <label class="inline"><input type="checkbox" id="aircon"> They have air conditioning at home</label>
-    <fieldset><legend>Language of the sheet</legend>
-      <label class="inline"><input type="radio" name="lang" value="en" checked> English</label>
-      <label class="inline"><input type="radio" name="lang" value="de"> Deutsch</label>
-      <label class="inline"><input type="radio" name="lang" value="fr"> Français</label>
-      <label class="inline"><input type="radio" name="lang" value="it"> Italiano</label>
-    </fieldset>
+    <fieldset><legend>Language of the sheet</legend><div class="langs"><label><input type="radio" name="lang" value="en" checked><span>English</span></label><label><input type="radio" name="lang" value="de"><span>Deutsch</span></label><label><input type="radio" name="lang" value="fr"><span>Français</span></label><label><input type="radio" name="lang" value="it"><span>Italiano</span></label></div></fieldset>
   </section>
-  <section id="placesBox">
+  <section id="placesBox" class="step">
     <h2>Which places suit them?</h2>
     <p class="hint">Pick up to 3 places and 2 fountains. Visit them once together before summer: we cannot measure how cool they really are.</p>
     <p id="sunday" class="warn" role="status" hidden></p>
     <div id="places"><p class="empty">Enter the address first.</p></div>
   </section>
-  <section>
+  <section class="step">
     <h2>Who do they call?</h2>
     <div class="pair"><div><label for="c1">Your name</label><input id="c1" maxlength="22"></div><div><label for="p1">Phone</label><input id="p1" type="tel" maxlength="20"></div></div>
     <div class="pair"><div><label for="c2">Second person</label><input id="c2" maxlength="22"></div><div><label for="p2">Phone</label><input id="p2" type="tel" maxlength="20"></div></div>
@@ -52,17 +48,28 @@
     <label for="time">On hot days you call them every day at</label>
     <input id="time" type="time" value="10:00">
   </section>
-  <section>
+  <section class="step">
     <h2>Drinking</h2>
     <label class="inline"><input type="checkbox" id="heart"> They have a heart or kidney condition</label>
     <p class="hint">Then the sheet does not say “1.5 litres”. It says to follow the amount their doctor set, with a line to fill in by hand.</p>
   </section>
   <label class="inline"><input type="checkbox" id="two" checked> Also print the page for your daily call</label>
-  <button type="button" id="print" class="go" disabled>Print</button>
+  <button type="button" id="print" class="go" disabled>Print the plan</button>
   <p class="hint">Nothing you type is saved. The address search and the map come from swisstopo, the Swiss federal map service. Open-Meteo receives a rough location for the forecast. Names, phone numbers and health details stay in your browser. This sheet is not medical advice.</p>
 </form>
-<div class="preview" aria-label="Preview of the sheet"><div id="scale"><article id="sheet" class="a4" lang="en"></article><article id="caller" class="a4" lang="en" hidden></article></div></div>
+<div class="stage" aria-label="Preview of the plan"><div class="fridge">
+  <div class="freezer"><i class="handle"></i><p id="temp" role="status">34° and no plan</p><div class="gauge" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+  <div class="door"><i class="handle"></i><i class="magnet m1"></i><i class="magnet m2"></i>
+    <div id="scale"><article id="sheet" class="a4 front" lang="en"></article><article id="caller" class="a4" lang="en" hidden></article></div>
+    <div class="tabs" id="tabs"><button type="button" aria-pressed="true" data-page="sheet">For the fridge</button><button type="button" aria-pressed="false" data-page="caller">For your call</button></div>
+  </div>
+</div></div>
 </main>
+<section class="why"><div>
+  <p class="big">Of every 20 people who died from the heat last summer, about 17 were 75 or older.</p>
+  <div class="people" role="img" aria-label="20 figures, 17 of them filled in"><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true" class="old"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg><svg viewBox="0 0 24 52" aria-hidden="true"><circle cx="12" cy="8" r="6.5"/><path d="M3 50V27a9 9 0 0 1 18 0v23z"/></svg></div>
+  <p>Swiss TPH estimates that heat caused around 1,260 deaths in Switzerland between May and August 2026. Good advice exists, but much of it is online. Cool Plan puts it on paper, with places she can walk to.</p>
+</div></section>
 <footer>Places: © OpenStreetMap contributors (ODbL). Map and addresses: © swisstopo. Advice: Swiss Federal Office of Public Health (BAG) and City of Zurich. Forecast: Open-Meteo.com.</footer>
 <script src="data/index.js"></script><script src="text.js"></script><script src="plan.js"></script><script src="app.js"></script>
 </body></html>
