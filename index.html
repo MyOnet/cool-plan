@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cool Plan: a heat plan on paper for someone you love</title>
+<meta name="description" content="Make a one-page heat plan for an older person in Switzerland. You use the website, they only need the paper.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Make a heat plan for someone you love</h1>
+  <p>You fill this in. They get one sheet of paper for the fridge: where to cool down, what to do, who to call. You get a second sheet for your daily call. Works for any address in Switzerland.</p>
+  <button type="button" id="example" class="plain">Fill in an example</button>
+</header>
+<main>
+<form id="form" autocomplete="off">
+  <section>
+    <h2>Who is it for?</h2>
+    <label for="name">Name on the sheet</label>
+    <input id="name" maxlength="24" placeholder="Grandma Rosa">
+    <label for="address">Home address in Switzerland</label>
+    <input id="address" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" placeholder="Street, number and town">
+    <ul id="hits" role="listbox" hidden></ul>
+    <p id="status" class="hint" role="status"></p>
+    <p id="forecast" class="forecast" role="status" hidden></p>
+    <label for="walk">How long can they walk comfortably, one way? <output id="walkOut">10 minutes</output></label>
+    <input id="walk" type="range" min="5" max="25" step="5" value="10">
+    <fieldset><legend>Language of the sheet</legend>
+      <label class="inline"><input type="radio" name="lang" value="de" checked> Deutsch</label>
+      <label class="inline"><input type="radio" name="lang" value="fr"> Français</label>
+      <label class="inline"><input type="radio" name="lang" value="it"> Italiano</label>
+      <label class="inline"><input type="radio" name="lang" value="en"> English</label>
+    </fieldset>
+  </section>
+  <section id="placesBox">
+    <h2>Which places suit them?</h2>
+    <p class="hint">Pick up to 3 places and 2 fountains. Visit them once together before summer: we cannot measure how cool they really are.</p>
+    <p id="sunday" class="warn" role="status" hidden></p>
+    <div id="places"><p class="empty">Enter the address first.</p></div>
+  </section>
+  <section>
+    <h2>Who do they call?</h2>
+    <div class="pair"><div><label for="c1">Your name</label><input id="c1" maxlength="22"></div><div><label for="p1">Phone</label><input id="p1" type="tel" maxlength="20"></div></div>
+    <div class="pair"><div><label for="c2">Second person</label><input id="c2" maxlength="22"></div><div><label for="p2">Phone</label><input id="p2" type="tel" maxlength="20"></div></div>
+    <label for="doc">Their doctor’s phone</label>
+    <input id="doc" type="tel" maxlength="20">
+    <p class="hint">In the canton of Zurich you can leave this empty: the sheet then shows the free Ärztefon.</p>
+    <label for="time">On hot days you call them every day at</label>
+    <input id="time" type="time" value="10:00">
+  </section>
+  <section>
+    <h2>Drinking</h2>
+    <label class="inline"><input type="checkbox" id="heart"> They have a heart or kidney condition</label>
+    <p class="hint">Then the sheet does not say “1.5 litres”. It says to follow the amount their doctor set, with a line to fill in by hand.</p>
+  </section>
+  <label class="inline"><input type="checkbox" id="two" checked> Also print the page for your daily call</label>
+  <button type="button" id="print" class="go" disabled>Print</button>
+  <p class="hint">Nothing you type is saved. The address search and the map come from swisstopo, the Swiss federal map service. Open-Meteo receives a rough location for the forecast. Names, phone numbers and health details stay in your browser. This sheet is not medical advice.</p>
+</form>
+<div class="preview" aria-label="Preview of the sheet"><div id="scale"><article id="sheet" class="a4" lang="de"></article><article id="caller" class="a4" lang="de" hidden></article></div></div>
+</main>
+<footer>Places: © OpenStreetMap contributors (ODbL). Map and addresses: © swisstopo. Advice: Swiss Federal Office of Public Health (BAG) and City of Zurich. Forecast: Open-Meteo.com.</footer>
+<script src="data/index.js"></script><script src="text.js"></script><script src="plan.js"></script><script src="app.js"></script>
+</body></html>

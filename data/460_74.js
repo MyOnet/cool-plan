@@ -1,0 +1,1 @@
+CELLS["460_74"]=[{"k":"water","a":46.02559,"o":7.48123},{"k":"water","a":46.04757,"o":7.4875},{"k":"water","a":46.05444,"o":7.48791},{"k":"water","a":46.08446,"o":7.40365},{"k":"museum","a":46.08433,"o":7.40364,"n":"Pavillon d'information Grande Dixence","h":"Mo-Su 09:00-18:00"},{"k":"church","a":46.08311,"o":7.40313,"n":"Chapelle Saint Jean-Baptiste","s":"Sentier du Mur 1"}];

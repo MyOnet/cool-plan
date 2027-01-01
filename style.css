@@ -1,0 +1,58 @@
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2)}
+@font-face{font-family:Atkinson;font-weight:700;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2)}
+:root{--ink:#12263a;--lake:#0a5c94;--pale:#dcecf5;--sun:#ffc93c;--alarm:#b3201d;--line:#9db4c4}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.45 Atkinson,Verdana,sans-serif;color:var(--ink);background:var(--pale)}
+.top{background:var(--lake);color:#fff;padding:36px clamp(16px,4vw,56px) 32px}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.08;margin:0 0 10px;max-width:20ch}
+.top p{max-width:58ch;margin:0 0 18px}
+main{display:grid;grid-template-columns:minmax(320px,470px) minmax(0,1fr);gap:clamp(20px,3vw,48px);padding:32px clamp(16px,4vw,56px)}
+h2{font-size:24px;margin:0 0 12px}
+section{margin:0 0 36px}
+label,legend{display:block;font-weight:700;margin:14px 0 4px;padding:0}
+fieldset{border:0;padding:0;margin:0}
+.inline{display:inline-flex;gap:8px;align-items:center;font-weight:400;margin-right:20px;min-height:36px}
+input:not([type=radio]):not([type=checkbox]):not([type=range]){width:100%;font:inherit;color:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:4px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--lake)}input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--lake);flex:none}
+output{font-weight:400}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.hint{font-size:16px;margin:6px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#hits{list-style:none;margin:4px 0;padding:0;background:#fff;border:2px solid var(--lake);border-radius:4px}
+#hits li{padding:10px 12px;cursor:pointer}#hits li[aria-selected=true],#hits li:hover{background:var(--pale)}
+#places h3{font-size:18px;margin:16px 0 4px}
+.place{display:grid;grid-template-columns:20px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);margin:0;font-weight:400;cursor:pointer}
+.place b{display:block}.place small{font-size:15px;display:block;overflow-wrap:anywhere}
+.go,.plain{font:700 18px Atkinson,sans-serif;border-radius:4px;padding:13px 22px;cursor:pointer;border:2px solid var(--ink)}
+.go{background:var(--sun);color:var(--ink);width:100%;font-size:21px}.go:disabled{background:none;color:#4c6070;border-color:var(--line);cursor:not-allowed}
+.plain{background:none;color:#fff;border-color:#fff}
+footer{padding:20px clamp(16px,4vw,56px) 36px;font-size:15px}
+.preview{min-width:0}#scale{transform-origin:0 0;position:sticky;top:20px}
+/* The sheet: exactly one A4 page. --f shrinks the text a little when a plan is long. */
+.a4[hidden]{display:none}.a4+.a4{margin-top:24px}
+.a4{width:794px;height:1122px;background:#fff;padding:34px 40px 22px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;color:#000;font-size:calc(20.5px*var(--f,1));line-height:1.3}
+.a4 header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:8px solid var(--sun);padding-bottom:10px;gap:20px}
+.a4 h2{font-size:calc(40px*var(--f,1));line-height:1.05;margin:0}.a4 header p{margin:0;font-size:calc(18px*var(--f,1));text-align:right;max-width:210px}
+.a4 h3{font-size:calc(27px*var(--f,1));margin:0 0 6px;line-height:1.15}
+.a4 ol,.a4 ul{margin:0;padding:0;list-style:none}
+.rules{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}.rules li{margin-bottom:5px}
+.where{display:grid;grid-template-columns:350px 1fr;gap:22px}
+.map{position:relative;overflow:hidden;width:350px;height:360px;background:#e8eef2;border:2px solid #000}
+.map img{position:absolute;width:256px;height:256px;max-width:none}
+.pin{font-style:normal;position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;background:var(--lake);color:#fff;border:2px solid #fff;font:700 19px/28px Atkinson;text-align:center;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.pin.water{border-radius:6px}.pin.home{background:#000;width:auto;padding:0 8px;border-radius:5px;font-size:16px}
+.goto li{display:grid;grid-template-columns:34px 1fr;gap:10px;margin-bottom:10px;line-height:1.2}.goto .pin{font-style:normal;position:static;transform:none}
+.goto b{font-size:calc(21px*var(--f,1))}.goto span{font-size:calc(17px*var(--f,1));display:block}
+.alarm{border:4px solid var(--alarm);padding:11px 16px}.alarm h3{color:var(--alarm)}.alarm p{margin:0 0 4px}
+.phones{display:grid;grid-template-columns:110px 1fr 1fr 1fr;gap:14px}
+.phones div{border-top:3px solid #000;padding-top:6px;font-size:calc(17px*var(--f,1));line-height:1.2;display:flex;flex-direction:column;justify-content:space-between;gap:4px}.phones strong{display:block;font-size:calc(22.5px*var(--f,1));white-space:nowrap}.phones .big{font-size:calc(38px*var(--f,1));line-height:1;color:var(--alarm)}
+.src{font-size:11.5px;margin:auto 0 0;line-height:1.3}
+.blank{display:grid;place-items:center;height:100%;text-align:center;font-size:calc(24px*var(--f,1))}
+.cq{display:grid;grid-template-columns:1fr repeat(7,34px);border-top:3px solid #000;font-size:calc(20px*var(--f,1))}
+.cq>*{border-bottom:1.5px solid #000;padding:11px 0}.cq .box{border-left:1.5px solid #000}.cq b{display:block}.cq .num{font-size:15px;padding:4px 0;text-align:center}.cq span{font-size:calc(18px*var(--f,1))}
+.a4 .lines{border-bottom:2px solid #000;height:34px}.nobody{font-size:calc(21px*var(--f,1));margin:0}
+.forecast,.warn{padding:10px 14px;margin:10px 0;border-left:6px solid var(--lake);background:#fff}.warn,.forecast.hot{border-color:var(--alarm)}
+@media(max-width:960px){main{grid-template-columns:1fr}#scale{position:static}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.top,form,footer{display:none!important}main{display:block;padding:0}#scale{transform:none!important;height:auto!important;position:static}.a4{margin:0!important;break-after:page;break-inside:avoid}.a4:last-child,.a4:has(+[hidden]){break-after:auto}.a4,.a4 *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

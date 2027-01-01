@@ -1,0 +1,1 @@
+CELLS["465_75"]=[{"k":"water","a":46.50776,"o":7.57054,"w":"no"},{"k":"water","a":46.59813,"o":7.50158},{"k":"park","a":46.50767,"o":7.57003,"n":"Alpengarten Höreli"},{"k":"church","a":46.52579,"o":7.59342,"n":"Achseten Kirche","s":"Adelbodenstrasse 321"}];

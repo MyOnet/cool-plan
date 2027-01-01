@@ -1,0 +1,1 @@
+CELLS["458_71"]=[{"k":"library","a":45.86918,"o":7.17072,"n":"Bibliothèque de l'Hospice du Grand-Saint-Bernard","s":"Col du Grand-Saint-Bernard 2"},{"k":"church","a":45.86883,"o":7.17067,"n":"Hospice du Grand Saint-Bernard"},{"k":"museum","a":45.86923,"o":7.1707,"n":"Musée de l'Hospice du Grand Saint-Bernard","h":"Mo-Su 10:00-18:00"}];

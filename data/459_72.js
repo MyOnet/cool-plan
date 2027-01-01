@@ -1,0 +1,1 @@
+CELLS["459_72"]=[{"k":"water","a":45.94893,"o":7.20829},{"k":"water","a":45.95047,"o":7.20787},{"k":"library","a":45.95607,"o":7.20929,"n":"Bibliothèque communale de Bourg-Saint-Pierre","s":"Rue de Raveire 5"},{"k":"church","a":45.95854,"o":7.20972,"n":"Notre Dame de Lorette","s":"Croix Dessous"},{"k":"church","a":45.94913,"o":7.20813,"n":"Eglise Saint-Pierre"}];

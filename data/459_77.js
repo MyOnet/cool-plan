@@ -1,0 +1,1 @@
+CELLS["459_77"]=[{"k":"water","a":45.99578,"o":7.72961},{"k":"water","a":45.99571,"o":7.72941},{"k":"church","a":45.99185,"o":7.75165,"n":"Kapelle Riffelberg Bruder Klaus"},{"k":"museum","a":45.98362,"o":7.78302,"n":"Zooom The Matterhorn"},{"k":"church","a":45.98356,"o":7.78332,"n":"Kapelle Gornergrat"}];

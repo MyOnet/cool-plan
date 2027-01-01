@@ -1,0 +1,1 @@
+CELLS["469_104"]=[{"k":"library","a":46.95985,"o":10.40125,"n":"Öffentliche Bibliothek Samnaun-Compatsch"},{"k":"water","a":46.9606,"o":10.40469},{"k":"church","a":46.96033,"o":10.40329,"n":"Pfarrkirche St. Jakob","s":"Kirchweg 16"}];

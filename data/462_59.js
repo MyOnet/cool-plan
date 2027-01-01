@@ -1,0 +1,1 @@
+CELLS["462_59"]=[{"k":"church","a":46.20957,"o":5.99141,"n":"Chapelle de Malval"},{"k":"water","a":46.21655,"o":5.9961},{"k":"park","a":46.21574,"o":5.99597,"n":"Parcelle des Marronniers","s":"Route de l'Allondon 150","h":"sunrise-sunset"}];

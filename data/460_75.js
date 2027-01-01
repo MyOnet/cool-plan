@@ -1,0 +1,1 @@
+CELLS["460_75"]=[{"k":"library","a":46.09978,"o":7.51378,"n":"Bibliothèque des Collines","s":"Route des Rocs 109"},{"k":"water","a":46.08199,"o":7.50935},{"k":"water","a":46.08153,"o":7.51014},{"k":"church","a":46.0984,"o":7.51165,"n":"Chapelle St-Christophe"},{"k":"park","a":46.08633,"o":7.50663,"n":"Hérens Aréna"}];

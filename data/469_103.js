@@ -1,0 +1,1 @@
+CELLS["469_103"]=[{"k":"museum","a":46.95649,"o":10.38499,"n":"Talmuseum Samnaun","s":"Plan Strasse 22"},{"k":"water","a":46.95656,"o":10.38462},{"k":"church","a":46.94291,"o":10.35898,"n":"Kapelle Maria Hilf","s":"Dorfstrasse 33"}];

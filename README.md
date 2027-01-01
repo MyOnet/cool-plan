@@ -1,0 +1,55 @@
+# Cool Plan
+
+**A heat plan on paper for older people in Switzerland. You use the website, they only need the sheet.**
+
+Built for HackTheCure 2026, track Environmental Development.
+
+## The problem
+
+- The summer of 2026 was the hottest in Switzerland since records began. About **1,260 deaths** were linked to heat (95% CI 1,053 to 1,479). Around **85% were people aged 75 or older**. [1]
+- Good advice exists, but it is general, and much of it is online.
+- A systematic review links heat-health action plans with lower mortality (RR 0.93, 95% CI 0.89 to 0.99). That evidence is about city and national plans, **not about a sheet like this one**. [2]
+
+## What it does
+
+A relative enters any address in Switzerland. Cool Plan prints two A4 pages in German, French, Italian or English:
+
+1. **For the fridge:** a map with cooler places and drinking fountains within the walk the person can manage, simple rules, warning signs, and who to call.
+2. **For the caller:** five questions for the daily call, boxes to tick for seven days, when to call 144, and what to do if nobody answers.
+
+It also
+- shows days over 30 degrees in the next week,
+- warns when no chosen indoor place is listed as open on Sunday,
+- replaces “drink 1.5 litres” with the doctor’s amount for people with a heart or kidney condition.
+
+Other tools already map cool places. Cool Plan is for people who will not open a map app, and for the person who looks after them.
+
+## Run it
+
+Open `index.html`. No build step, no account, no tracking.
+Tests: `node test.js`. Refresh the 25,940 places: `python3 scripts/fetch_places.py`.
+
+## What we do not know
+
+- **We do not measure temperatures.** Places are usually cooler, not guaranteed. Visit them before summer.
+- In a sample of 1,128 drinking fountains across Switzerland, only 52% had an indoor place from our data within 15 minutes on foot. Elsewhere the sheet leaves a line for an agreed cool room.
+- Walking times are estimates: straight line x 1.3 at 3 km/h. They ignore hills and stairs.
+- Opening hours come from volunteers and can be wrong. Churches rarely list any.
+- The call questions are our suggestion, based on federal advice. No clinician has reviewed them yet.
+- French and Italian were translated with AI and need a native speaker.
+
+## User test
+
+TODO: who tried it, what was hard, what was changed.
+
+## How AI was used
+
+The first version of the code, the research and this README were made with Claude (Anthropic) on 1 January 2027, from the idea and decisions discussed with Tim Gallati.
+TODO (Tim): list what you changed, tested and decided yourself.
+
+## Sources
+
+1. Swiss TPH estimate for May to August 2026, reported by swissinfo and lenews.ch, November 2026
+2. Systematic review of the effectiveness of heat-health protection interventions, PMC13697989
+3. Advice on the sheet: bag.admin.ch/hitze and stadt-zuerich.ch/hitze
+4. Places: © OpenStreetMap contributors, ODbL. Map and addresses: © swisstopo. Forecast: Open-Meteo.com. Font: Atkinson Hyperlegible, see `fonts/LICENSE`
