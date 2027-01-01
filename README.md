@@ -49,7 +49,9 @@ Tests: `node test.js`. Refresh the 25,940 places: `python3 scripts/fetch_places.
 | She suggested listing things to do at the places. | One activity for each place |
 | She would go. She likes new places and loves the library. | |
 
-This is one person, tested once, with the first version. The new version has not been tested with her yet, and the daily call has not been tested at all.
+Second test, same day, new version in German: she found the nearest cool place in 25 seconds and the phone number in about 45 seconds. We also tried the daily call, which went well and took about 5 minutes.
+
+This is still only one person, and the second time she already knew the sheet, so part of the improvement may come from practice.
 
 ## How AI was used
 
