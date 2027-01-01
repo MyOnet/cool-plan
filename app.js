@@ -137,7 +137,7 @@ $("form").addEventListener("submit", e => e.preventDefault());
 $("print").addEventListener("click", async () => { await Promise.allSettled([...document.querySelectorAll(".map img")].map(i => i.decode())); print(); });
 $("example").addEventListener("click", () => {
   // Made-up person and phone numbers; the address is a public library.
-  $("name").value = "Oma Rosa"; $("c1").value = "Lena"; $("p1").value = "079 000 00 00"; $("c2").value = "Herr Keller, 2. Stock"; $("p2").value = "044 000 00 00";
+  $("name").value = "Grandma Rosa"; $("c1").value = "Lena"; $("p1").value = "079 000 00 00"; $("c2").value = "Mr Keller, 2nd floor"; $("p2").value = "044 000 00 00";
   choose({ a: 47.3895, o: 8.4862, canton: "zh", label: "Altstetten, Zurich, example location" });
 });
 resize(); draw();

@@ -62,7 +62,7 @@ const TEXT = {
     alarm: "Dizzy, confused, headache, weak, sick?", act: "Lie down. Drink water. Put a wet cloth on your skin. Call someone right away.",
     staff: "Staff in the house", actStaff: "Lie down. Drink water. Put a wet cloth on your skin. Call the staff right away.", noStaff: "No answer: call the staff right away.", ac: "Switch on the air conditioning",
     worse: "Not better soon? Call 144. Unconscious? Call 144 at once, give nothing to drink.",
-    emergency: "Emergency", zh: "Ärztefon, free, day and night", doctor: "Doctor", daily: t => `calls at ${t} on hot days`, fam: "Family",
+    emergency: "Ambulance", zh: "Ärztefon, free, day and night", doctor: "Doctor", daily: t => `calls at ${t} on hot days`, fam: "Family",
     src: "Sources: Federal Office of Public Health (bag.admin.ch/hitze), City of Zurich. Medicines in the heat: ask your doctor or pharmacy. Places © OpenStreetMap contributors, map © swisstopo. Walking times are estimates, check opening hours first. Not a substitute for medical advice.",
     call: {
       title: n => `The daily call to ${n || "____________"}`, when: t => `Every day over 30 degrees, at ${t || "____"}`, ask: "Questions", days: "Day",

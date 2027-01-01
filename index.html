@@ -27,10 +27,10 @@
     <input id="walk" type="range" min="5" max="25" step="5" value="10">
     <label class="inline"><input type="checkbox" id="aircon"> They have air conditioning at home</label>
     <fieldset><legend>Language of the sheet</legend>
-      <label class="inline"><input type="radio" name="lang" value="de" checked> Deutsch</label>
+      <label class="inline"><input type="radio" name="lang" value="en" checked> English</label>
+      <label class="inline"><input type="radio" name="lang" value="de"> Deutsch</label>
       <label class="inline"><input type="radio" name="lang" value="fr"> Français</label>
       <label class="inline"><input type="radio" name="lang" value="it"> Italiano</label>
-      <label class="inline"><input type="radio" name="lang" value="en"> English</label>
     </fieldset>
   </section>
   <section id="placesBox">
@@ -61,7 +61,7 @@
   <button type="button" id="print" class="go" disabled>Print</button>
   <p class="hint">Nothing you type is saved. The address search and the map come from swisstopo, the Swiss federal map service. Open-Meteo receives a rough location for the forecast. Names, phone numbers and health details stay in your browser. This sheet is not medical advice.</p>
 </form>
-<div class="preview" aria-label="Preview of the sheet"><div id="scale"><article id="sheet" class="a4" lang="de"></article><article id="caller" class="a4" lang="de" hidden></article></div></div>
+<div class="preview" aria-label="Preview of the sheet"><div id="scale"><article id="sheet" class="a4" lang="en"></article><article id="caller" class="a4" lang="en" hidden></article></div></div>
 </main>
 <footer>Places: © OpenStreetMap contributors (ODbL). Map and addresses: © swisstopo. Advice: Swiss Federal Office of Public Health (BAG) and City of Zurich. Forecast: Open-Meteo.com.</footer>
 <script src="data/index.js"></script><script src="text.js"></script><script src="plan.js"></script><script src="app.js"></script>
