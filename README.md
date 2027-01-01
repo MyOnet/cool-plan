@@ -55,7 +55,19 @@ This is still only one person, and the second time she already knew the sheet, s
 
 ## How AI was used
 
-The first version of the code, the research and this README was written by Claude (Anthropic) on 1 January 2027. Tim Gallati chose the project and reviewed all of the code. What he tested, decided and changed since then is listed below.
+Claude (Anthropic), an AI assistant, wrote most of the code, did the research and drafted this README, from the first version on 1 January 2027 to the redesign.
+
+Tim Gallati chose the project, reviewed the code, ran both user tests and decided which changes to make. For example:
+
+- **Simpler map:** in the first test the map was too complicated and the places were misread. It is now paler, has fewer and larger numbers, and comes after the list.
+- **Something to do:** the woman who tested it wanted activities, not only places. Each cool place now has one.
+- **Air conditioning and staff:** these were her first answers when asked what she would do in the heat. The plan can now include both.
+- **Tested again:** he went back with the new version and timed it, and also tried the daily call.
+
+## What Tim learned
+
+- Heat is a problem people already know, including people close to me. I had not expected that.
+- What matters most is whether an older person can find their way around the sheet. That is why I watched someone use it before changing it.
 
 ## Sources
 
