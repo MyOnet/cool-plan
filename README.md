@@ -19,7 +19,7 @@ A relative enters any address in Switzerland. Cool Plan prints two A4 pages in G
 
 It also
 - shows days over 30 degrees in the next week,
-- warns when no chosen indoor place is listed as open on Sunday,
+- warns when no chosen indoor place is listed as open on Sunday, and prints what was agreed for Sundays,
 - replaces “drink 1.5 litres” with the doctor’s amount for people with a heart or kidney condition.
 
 Other tools already map cool places. Cool Plan is for people who will not open a map app, and for the person who looks after them.
@@ -38,30 +38,42 @@ Tests: `node test.js`. Refresh the 25,940 places: `python3 scripts/fetch_places.
 - The call questions are our suggestion, based on federal advice. No clinician has reviewed them yet.
 - French and Italian were translated with AI and need a native speaker.
 
-## User test
+## User tests
 
-1 January 2027, one person: an 82-year-old woman who lives alone in an elderly home with supervision. She saw both pages on a screen and on paper.
+All on 1 January 2027, with four older people and one relative. We asked them to find the nearest cool place and a phone number on the sheet.
+
+**First round: an 82-year-old woman** who lives alone in an elderly home with supervision. She saw both pages on a screen and on paper.
 
 | What happened | What changed |
 |---|---|
-| The map looked too complicated to her, and she misread the places. She found the nearest cool place and the phone number in about 4 minutes, after the problems with the map. | Paler map, fewer and larger numbers, list before map |
+| The map looked too complicated to her, and she misread the places. She needed about 4 minutes, after the problems with the map. | Paler map, fewer and larger numbers, list before map |
 | Asked what she would do when dizzy in the heat, she said she would turn on the AC "and hope for the best", or inform the staff. | Options for air conditioning and for homes with staff |
 | She suggested listing things to do at the places. | One activity for each place |
-| She would go. She likes new places and loves the library. | |
 
-Second test, same day, new version in German: she found the nearest cool place in 25 seconds and the phone number in about 45 seconds. We also tried the daily call, which went well and took about 5 minutes.
+With the new version, in German, she found the place in 25 seconds and the phone number in about 45 seconds. We also tried the daily call, which took about 5 minutes.
 
-This is still only one person, and the second time she already knew the sheet, so part of the improvement may come from practice.
+**Second round: three more people, aged 78, 80 and 82.** They saw the German sheet on paper and had a quick look at the website.
+
+| What happened | What changed |
+|---|---|
+| All three found the place and the number by themselves, in about 1 minute on average. | |
+| They did not know what to do on a Sunday. The Sunday warning was only on the website, not on the paper. | The sheet now has a line for Sunday |
+| They already knew some of the places, but found it useful to think about them again. | |
+
+We also showed it to one relative, who would be happy to use the website.
+
+**What this does not show:** five people are few, and nobody has used the sheet on a hot day. The first woman already knew the sheet the second time. The Sunday line is new and has not been tested.
 
 ## How AI was used
 
 Claude (Anthropic), an AI assistant, wrote most of the code, did the research and drafted this README, from the first version on 1 January 2027 to the redesign.
 
-Tim Gallati chose the project, reviewed the code, ran both user tests and decided which changes to make. For example:
+Tim Gallati chose the project, reviewed the code, ran the user tests and decided which changes to make. For example:
 
 - **Simpler map:** in the first test the map was too complicated and the places were misread. It is now paler, has fewer and larger numbers, and comes after the list.
 - **Something to do:** the woman who tested it wanted activities, not only places. Each cool place now has one.
 - **Air conditioning and staff:** these were her first answers when asked what she would do in the heat. The plan can now include both.
+- **Sundays:** three more people did not know what to do on a Sunday, when many places are closed. The sheet now says it.
 - **Tested again:** he went back with the new version and timed it, and also tried the daily call.
 
 ## What Tim learned
