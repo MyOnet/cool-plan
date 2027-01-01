@@ -102,13 +102,15 @@ function draw() {
     $("sunday").textContent = cool.length ? "None of the chosen indoor places is listed as open on Sunday. Check the church times, or agree on a cool room at a neighbour’s or with you." : "No indoor place is chosen. Shade alone may not be enough on very hot days: agree on a cool room at a neighbour’s or with you.";
     $("sunday").hidden = false;
   }
+  const staffed = $("staffed").checked; $("staffBox").hidden = !staffed;
   const val = i => $(i).value.trim(), zh = state.home.canton === "zh" && !val("doc");
+  const help = staffed ? `<div><span>${t.staff}</span><strong>${esc(val("staff")) || "&nbsp;"}</strong></div>` : `<div><span>${zh ? t.zh : t.doctor}</span><strong>${zh ? "0800 33 66 55" : esc(val("doc")) || "&nbsp;"}</strong></div>`;
   const contact = (n, p, extra) => n || p ? `<div><span>${esc(n || t.fam)}${extra ? " " + extra : ""}</span><strong>${esc(p) || "&nbsp;"}</strong></div>` : "";
   sheet.innerHTML = `<header><h2>${esc(t.title($("name").value.trim()))}</h2><p>${t.when}</p></header>
-  <div class="rules">${t.rules.map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(x => `<li>${x === "@drink" ? ($("heart").checked ? t.drinkDoc : t.drink) : x}</li>`).join("")}</ul></div>`).join("")}</div>
+  <div class="rules">${t.rules.map(([h, l], i) => [h, i === 1 && $("aircon").checked ? [t.ac, ...l] : l]).map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(x => `<li>${x === "@drink" ? ($("heart").checked ? t.drinkDoc : t.drink) : x}</li>`).join("")}</ul></div>`).join("")}</div>
   <div class="where"><div class="goto"><h3>${t.where}</h3>${list.some(p => p.k !== "water") ? "" : `<p style="margin:0">${t.none}</p><div class="lines" style="margin-bottom:16px"></div>`}<ol>${list.filter(p => p.k !== "water").map((p, i) => `<li><i class="pin">${i + 1}</i><div><b>${esc(p.n)}</b><span>${[t.kinds[p.k], t.walk(p.min)].join(", ")}</span><span class="todo">${t.todo[p.k]}</span>${p.s ? `<span>${esc(p.s)}</span>` : ""}${hours(p.h, lang) ? `<span>${t.open}: ${esc(hours(p.h, lang))}</span>` : ""}</div></li>`).join("")}${list.some(p => p.k === "water") ? `<li><i class="pin water">${DROP}</i><div><b>${t.water}</b><span>${list.filter(p => p.k === "water").map(p => t.walk(p.min)).join(", ")}</span></div></li>` : ""}</ol></div>${mapHtml(list, t)}</div>
-  <div class="alarm"><h3>${t.alarm}</h3><p>${t.act}</p><p><b>${t.worse}</b></p></div>
-  <div class="phones"><div><span>${t.emergency}</span><strong class="big">144</strong></div><div><span>${zh ? t.zh : t.doctor}</span><strong>${zh ? "0800 33 66 55" : esc(val("doc")) || "&nbsp;"}</strong></div>${contact($("c1").value.trim(), $("p1").value.trim(), $("time").value ? t.daily($("time").value) : "")}${contact($("c2").value.trim(), $("p2").value.trim(), "")}</div>
+  <div class="alarm"><h3>${t.alarm}</h3><p>${staffed ? t.actStaff : t.act}</p><p><b>${t.worse}</b></p></div>
+  <div class="phones"><div><span>${t.emergency}</span><strong class="big">144</strong></div>${help}${contact($("c1").value.trim(), $("p1").value.trim(), $("time").value ? t.daily($("time").value) : "")}${contact($("c2").value.trim(), $("p2").value.trim(), "")}</div>
   <p class="src">${t.src}</p>`;
   shrink(sheet);
   if (caller.hidden) return;
@@ -119,8 +121,8 @@ function draw() {
   caller.innerHTML = `<header><h2>${esc(c.title(val("name")))}</h2><p>${esc(c.when(val("time")))}</p></header>
   <div class="cq"><b class="num" style="text-align:left">${c.ask}</b>${[1, 2, 3, 4, 5, 6, 7].map(i => `<i class="box num" style="font-style:normal">${i}</i>`).join("")}${c.q.map(([q], i) => `<div><b>${q}</b><span>${advice[i]}</span></div>${boxes}`).join("")}</div>
   <div class="alarm"><h3>${c.listen}</h3><p><b>${c.red}</b></p></div>
-  <p class="nobody">${esc(c.no(val("c2")))}</p>
-  <div class="phones"><div><span>${t.emergency}</span><strong class="big">144</strong></div><div><span>${zh ? t.zh : t.doctor}</span><strong>${zh ? "0800 33 66 55" : esc(val("doc")) || "&nbsp;"}</strong></div>${contact(val("c2"), val("p2"), "")}</div>
+  <p class="nobody">${staffed ? t.noStaff : esc(c.no(val("c2")))}</p>
+  <div class="phones"><div><span>${t.emergency}</span><strong class="big">144</strong></div>${help}${contact(val("c2"), val("p2"), "")}</div>
   <p class="src">${c.src}</p>`;
   shrink(caller);
 }
@@ -129,7 +131,7 @@ function shrink(page) { for (let f = 1; f >= 0.78; f -= 0.02) { page.style.setPr
 function resize() { const w = document.querySelector(".preview").clientWidth, k = Math.min(1, w / 794); $("scale").style.transform = `scale(${k})`; $("scale").style.height = (1122 + ($("caller").hidden ? 0 : 1146)) * k + "px"; }
 addEventListener("resize", resize);
 $("walk").addEventListener("input", e => { $("walkOut").textContent = e.target.value + " minutes"; refresh(); });
-["name", "c1", "p1", "c2", "p2", "time", "heart", "doc", "two"].forEach(i => $(i).addEventListener("input", draw));
+["name", "c1", "p1", "c2", "p2", "time", "heart", "doc", "two", "staffed", "staff", "aircon"].forEach(i => $(i).addEventListener("input", draw));
 document.querySelectorAll("[name=lang]").forEach(r => r.addEventListener("change", draw));
 $("form").addEventListener("submit", e => e.preventDefault());
 $("print").addEventListener("click", async () => { await Promise.allSettled([...document.querySelectorAll(".map img")].map(i => i.decode())); print(); });

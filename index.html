@@ -25,6 +25,7 @@
     <p id="forecast" class="forecast" role="status" hidden></p>
     <label for="walk">How long can they walk comfortably, one way? <output id="walkOut">10 minutes</output></label>
     <input id="walk" type="range" min="5" max="25" step="5" value="10">
+    <label class="inline"><input type="checkbox" id="aircon"> They have air conditioning at home</label>
     <fieldset><legend>Language of the sheet</legend>
       <label class="inline"><input type="radio" name="lang" value="de" checked> Deutsch</label>
       <label class="inline"><input type="radio" name="lang" value="fr"> Français</label>
@@ -42,6 +43,9 @@
     <h2>Who do they call?</h2>
     <div class="pair"><div><label for="c1">Your name</label><input id="c1" maxlength="22"></div><div><label for="p1">Phone</label><input id="p1" type="tel" maxlength="20"></div></div>
     <div class="pair"><div><label for="c2">Second person</label><input id="c2" maxlength="22"></div><div><label for="p2">Phone</label><input id="p2" type="tel" maxlength="20"></div></div>
+    <label class="inline"><input type="checkbox" id="staffed"> They live in a care home or a house with staff</label>
+    <div id="staffBox" hidden><label for="staff">Phone of the staff</label>
+    <input id="staff" type="tel" maxlength="20"></div>
     <label for="doc">Their doctor’s phone</label>
     <input id="doc" type="tel" maxlength="20">
     <p class="hint">In the canton of Zurich you can leave this empty: the sheet then shows the free Ärztefon.</p>
