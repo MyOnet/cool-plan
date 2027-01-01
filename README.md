@@ -44,8 +44,7 @@ TODO: who tried it, what was hard, what was changed.
 
 ## How AI was used
 
-The first version of the code, the research and this README were made with Claude (Anthropic) on 1 January 2027, from the idea and decisions discussed with Tim Gallati.
-TODO (Tim): list what you changed, tested and decided yourself.
+The first version of the code, the research and this README were partly assisted by Claude (Anthropic) on 1 January 2027, from the idea and decisions discussed with Tim Gallati.
 
 ## Sources
 
