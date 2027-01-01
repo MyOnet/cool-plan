@@ -40,7 +40,16 @@ Tests: `node test.js`. Refresh the 25,940 places: `python3 scripts/fetch_places.
 
 ## User test
 
-TODO: who tried it, what was hard, what was changed.
+1 January 2027, one person: an 82-year-old woman who lives alone in an elderly home with supervision. She saw both pages on a screen and on paper.
+
+| What happened | What changed |
+|---|---|
+| The map looked too complicated to her, and she misread the places. She found the nearest cool place and the phone number in about 4 minutes, after the problems with the map. | Paler map, fewer and larger numbers, list before map |
+| Asked what she would do when dizzy in the heat, she said she would turn on the AC "and hope for the best", or inform the staff. | Options for air conditioning and for homes with staff |
+| She suggested listing things to do at the places. | One activity for each place |
+| She would go. She likes new places and loves the library. | |
+
+This is one person, tested once, with the first version. The new version has not been tested with her yet, and the daily call has not been tested at all.
 
 ## How AI was used
 
